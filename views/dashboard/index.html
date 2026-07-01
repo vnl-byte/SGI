@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/reports.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">IMS<span>Pro</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="../dashboard/index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <div class="nav-section-title">Catalog</div>
+      <a href="../products/list.html" class="nav-item"><span class="nav-icon">📦</span><span class="nav-label">Products</span></a>
+      <a href="../promotions/list.html" class="nav-item"><span class="nav-icon">🏷️</span><span class="nav-label">Promotions</span></a>
+      <div class="nav-section-title">Inventory</div>
+      <a href="../inventory/stock.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Current Stock</span></a>
+      <a href="../inventory/entries.html" class="nav-item"><span class="nav-icon">⬇️</span><span class="nav-label">Entries</span></a>
+      <a href="../inventory/outputs.html" class="nav-item"><span class="nav-icon">⬆️</span><span class="nav-label">Outputs</span></a>
+      <div class="nav-section-title">Reports</div>
+      <a href="../reports/financial.html" class="nav-item"><span class="nav-icon">💰</span><span class="nav-label">Financial</span></a>
+      <a href="../reports/sales.html" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Sales</span></a>
+      <a href="../reports/inventory.html" class="nav-item"><span class="nav-icon">🗂️</span><span class="nav-label">Inventory</span></a>
+      <div class="nav-section-title">Store</div>
+      <a href="../public/home.html" class="nav-item" target="_blank"><span class="nav-icon">🏪</span><span class="nav-label">Public Store</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="u-name">Admin User</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" data-action="logout" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;">
+        <span class="nav-icon">🚪</span><span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-content" id="main-content">
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <span class="header-title">Dashboard</span>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+      <a href="../public/home.html" class="header-btn" title="View Store" target="_blank">🏪</a>
+      <button class="header-btn" data-action="logout" title="Sign Out">🚪</button>
+    </div>
+  </header>
+    <div class="page-body">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2>Good morning, <span id="welcome-name">Admin</span>! 👋</h2>
+        <p>Here's what's happening in your store today.</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid-4 mb-4">
+        <div class="stat-card blue">
+          <div class="stat-info">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value" id="stat-total-products">—</div>
+            <div class="stat-change">↑ Active in catalog</div>
+          </div>
+          <div class="stat-icon">📦</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-info">
+            <div class="stat-label">Low / Out of Stock</div>
+            <div class="stat-value" id="stat-low-stock">—</div>
+            <div class="stat-change">⚠️ Needs attention</div>
+          </div>
+          <div class="stat-icon">⚠️</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-info">
+            <div class="stat-label">Active Promotions</div>
+            <div class="stat-value" id="stat-active-promos">—</div>
+            <div class="stat-change">🏷️ Running now</div>
+          </div>
+          <div class="stat-icon">🏷️</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-info">
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="stat-revenue">—</div>
+            <div class="stat-change">💰 All time</div>
+          </div>
+          <div class="stat-icon">💰</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid-2 mb-4">
+        <!-- Monthly Sales -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📈 Monthly Revenue</h3>
+            <span class="badge badge-primary">2024</span>
+          </div>
+          <div class="chart-container">
+            <div class="bar-chart" id="sales-bar-chart" style="height:200px;padding-top:1.5rem">
+              <div class="loading-spinner"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Best Sellers -->
+        <div class="card">
+          <div class="card-header">
+            <h3>🏆 Best Sellers</h3>
+            <span class="badge badge-success">by units</span>
+          </div>
+          <div class="card-body">
+            <div class="h-bar-chart" id="best-sellers-chart">
+              <div class="loading-spinner"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="card mb-4">
+        <div class="flex" style="flex-wrap:wrap">
+          <div class="quick-stat" style="flex:1;min-width:120px">
+            <div class="q-val" id="qs-total-units">—</div>
+            <div class="q-label">Units Sold</div>
+          </div>
+          <div class="quick-stat" style="flex:1;min-width:120px">
+            <div class="q-val" id="qs-products">—</div>
+            <div class="q-label">Products</div>
+          </div>
+          <div class="quick-stat" style="flex:1;min-width:120px">
+            <div class="q-val" id="qs-categories">—</div>
+            <div class="q-label">Categories</div>
+          </div>
+          <div class="quick-stat" style="flex:1;min-width:120px">
+            <div class="q-val" id="qs-movements">—</div>
+            <div class="q-label">Movements</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="grid-2">
+        <!-- Recent Products -->
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-header">
+            <h3>🕐 Recently Added Products</h3>
+            <a href="../products/list.html" class="btn btn-ghost btn-sm">View All</a>
+          </div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product</th><th>Category</th><th>Stock</th><th>Added</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-products-table">
+                <tr><td colspan="5"><div class="loading-spinner"><div class="spinner"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low Stock Alert -->
+      <div class="card mt-4">
+        <div class="card-header">
+          <h3>🚨 Low Stock Alert</h3>
+          <a href="../inventory/stock.html" class="btn btn-danger btn-sm">Manage Stock</a>
+        </div>
+        <div class="card-body">
+          <div class="low-stock-list" id="low-stock-list">
+            <div class="loading-spinner"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

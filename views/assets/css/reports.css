@@ -1,0 +1,58 @@
+/* reports.css — reuse inventory.css for report metrics */
+/* Intentionally minimal — report-specific styles are in inventory.css */
+
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+.report-period {
+  display: flex;
+  gap: .5rem;
+  background: var(--gray-100);
+  padding: .35rem;
+  border-radius: var(--radius);
+}
+.period-btn {
+  padding: .35rem .875rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  transition: all var(--transition);
+}
+.period-btn.active { background: var(--white); color: var(--primary); box-shadow: var(--shadow-sm); }
+.period-btn:hover:not(.active) { color: var(--gray-700); }
+
+.donut-chart-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.donut-chart {
+  position: relative;
+  width: 160px; height: 160px;
+}
+.donut-chart svg { transform: rotate(-90deg); }
+.donut-chart .donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donut-center .dc-val  { font-size: 1.5rem; font-weight: 800; color: var(--gray-900); }
+.donut-center .dc-label{ font-size: .7rem; color: var(--gray-400); }
+
+.donut-legend { display: flex; flex-direction: column; gap: .5rem; }
+.legend-item { display: flex; align-items: center; gap: .5rem; font-size: .82rem; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-name { color: var(--gray-600); }
+.legend-pct  { font-weight: 700; color: var(--gray-800); margin-left: auto; padding-left: .75rem; }

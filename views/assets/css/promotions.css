@@ -1,0 +1,32 @@
+/* promotions.css — promo-specific overrides */
+/* Core promo styles live in inventory.css */
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.promo-actions {
+  display: flex;
+  gap: .5rem;
+  padding: 0 1.5rem 1rem;
+}
+
+.countdown {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  font-size: .78rem;
+  color: var(--gray-500);
+}
+.countdown-val {
+  background: var(--gray-100);
+  padding: .2rem .5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  color: var(--gray-700);
+  min-width: 28px;
+  text-align: center;
+}
+.countdown-sep { color: var(--gray-300); }

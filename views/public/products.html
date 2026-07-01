@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — IMS Pro Store</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+</head>
+<body style="background:var(--gray-50);margin:0">
+
+<header class="public-header">
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <span style="font-size:1.5rem">📦</span>
+    <strong style="font-size:1.1rem;font-weight:800;color:white">IMS<span style="color:#60A5FA">Pro</span> Store</strong>
+  </div>
+  <nav class="public-nav">
+    <a href="home.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="../auth/login.html" style="background:rgba(255,255,255,.15);padding:.4rem 1rem;border-radius:6px;color:white">Sign In</a>
+  </nav>
+</header>
+
+<div style="background:var(--primary-dark);padding:2rem;text-align:center;color:white">
+  <h1 style="font-size:2rem;font-weight:800;margin-bottom:.5rem">Our Products</h1>
+  <p style="opacity:.8">Browse our full catalog of quality items</p>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:2rem">
+  <div class="filter-bar" style="margin-bottom:1.5rem">
+    <div class="search-box" style="flex:1;min-width:240px">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="pub-search" class="form-control" placeholder="Search products…">
+    </div>
+    <select id="pub-cat-filter" class="form-control" style="max-width:200px">
+      <option value="">All Categories</option>
+    </select>
+    <span class="text-sm text-muted" id="pub-count" style="display:flex;align-items:center"></span>
+  </div>
+
+  <div class="product-grid" id="pub-product-grid">
+    <div class="loading-spinner"><div class="spinner"></div></div>
+  </div>
+</div>
+
+<footer style="background:var(--gray-900);color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.85rem;margin-top:3rem">
+  &copy; 2024 IMS Pro — Inventory Management System
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { Storage, KEYS, CATEGORIES, formatMoney, getProductEmoji } = window.IMS;
+
+  const catFilter = document.getElementById('pub-cat-filter');
+  CATEGORIES.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    catFilter.appendChild(opt);
+  });
+
+  let allProducts = Storage.get(KEYS.PRODUCTS, []);
+  let promotions  = Storage.get(KEYS.PROMOTIONS, []);
+
+  const getDiscount = (id) => {
+    const promo = promotions.find(p => p.productId === id && p.active);
+    return promo ? promo.discount : 0;
+  };
+
+  const render = () => {
+    const q   = document.getElementById('pub-search').value.toLowerCase();
+    const cat = catFilter.value;
+    const filtered = allProducts.filter(p => {
+      if (cat && p.category !== cat) return false;
+      if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const countEl = document.getElementById('pub-count');
+    if (countEl) countEl.textContent = filtered.length + ' products';
+
+    const grid = document.getElementById('pub-product-grid');
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><h3>No products found</h3><p>Try a different search or category.</p></div>';
+      return;
+    }
+    grid.innerHTML = filtered.map(p => {
+      const disc = getDiscount(p.id);
+      const origPrice = `<span class="original">${formatMoney(p.price)}</span>`;
+      const salePrice = formatMoney(p.price * (1 - disc/100));
+      return `<div class="pub-product-card">
+        <div class="pub-product-img">${getProductEmoji(p.category)}</div>
+        <div class="pub-product-info">
+          ${disc ? `<span class="badge badge-danger" style="margin-bottom:.35rem">${disc}% OFF</span>` : ''}
+          <div class="pub-product-name">${p.name}</div>
+          <div class="pub-product-cat">${p.category}</div>
+          <div class="pub-product-price">
+            ${disc ? salePrice + origPrice : formatMoney(p.price)}
+          </div>
+          ${p.stock <= 0 ? '<span class="badge badge-danger" style="margin-top:.35rem">Out of Stock</span>' : ''}
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  document.getElementById('pub-search').addEventListener('input', render);
+  catFilter.addEventListener('change', render);
+  render();
+});
+</script>
+</body>
+</html>

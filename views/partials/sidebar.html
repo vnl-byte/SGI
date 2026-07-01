@@ -1,0 +1,92 @@
+<!-- partials/sidebar.html — copy this into each admin page -->
+<!-- NOTE: This is a reference partial. Since this is pure vanilla HTML/JS,
+     include the sidebar markup directly in each page. -->
+
+<aside class="sidebar" id="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">📦</div>
+    <div class="logo-text">IMS<span>Pro</span></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Main</div>
+
+    <a href="../dashboard/index.html" class="nav-item" data-page="dashboard">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+
+    <div class="nav-section-title">Catalog</div>
+
+    <a href="../products/list.html" class="nav-item" data-page="products">
+      <span class="nav-icon">📦</span>
+      <span class="nav-label">Products</span>
+    </a>
+
+    <a href="../promotions/list.html" class="nav-item" data-page="promotions">
+      <span class="nav-icon">🏷️</span>
+      <span class="nav-label">Promotions</span>
+    </a>
+
+    <div class="nav-section-title">Inventory</div>
+
+    <a href="../inventory/stock.html" class="nav-item" data-page="stock">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Current Stock</span>
+    </a>
+
+    <a href="../inventory/entries.html" class="nav-item" data-page="entries">
+      <span class="nav-icon">⬇️</span>
+      <span class="nav-label">Entries</span>
+    </a>
+
+    <a href="../inventory/outputs.html" class="nav-item" data-page="outputs">
+      <span class="nav-icon">⬆️</span>
+      <span class="nav-label">Outputs</span>
+    </a>
+
+    <div class="nav-section-title">Reports</div>
+
+    <a href="../reports/financial.html" class="nav-item" data-page="financial">
+      <span class="nav-icon">💰</span>
+      <span class="nav-label">Financial</span>
+    </a>
+
+    <a href="../reports/sales.html" class="nav-item" data-page="sales">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">Sales</span>
+    </a>
+
+    <a href="../reports/inventory.html" class="nav-item" data-page="inventory-report">
+      <span class="nav-icon">🗂️</span>
+      <span class="nav-label">Inventory</span>
+    </a>
+
+    <div class="nav-section-title">Store</div>
+
+    <a href="../public/home.html" class="nav-item" target="_blank" data-page="store">
+      <span class="nav-icon">🏪</span>
+      <span class="nav-label">Public Store</span>
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebar-avatar">A</div>
+      <div class="user-details">
+        <div class="u-name" id="sidebar-name">Admin User</div>
+        <div class="u-role" id="sidebar-role">Administrator</div>
+      </div>
+    </div>
+    <button class="nav-item w-full" data-action="logout" style="background:none;border:none;color:rgba(255,255,255,.65);width:100%">
+      <span class="nav-icon">🚪</span>
+      <span class="nav-label">Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>

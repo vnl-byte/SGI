@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current Stock — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/reports.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">IMS<span>Pro</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="../dashboard/index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <div class="nav-section-title">Catalog</div>
+      <a href="../products/list.html" class="nav-item"><span class="nav-icon">📦</span><span class="nav-label">Products</span></a>
+      <a href="../promotions/list.html" class="nav-item"><span class="nav-icon">🏷️</span><span class="nav-label">Promotions</span></a>
+      <div class="nav-section-title">Inventory</div>
+      <a href="../inventory/stock.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Current Stock</span></a>
+      <a href="../inventory/entries.html" class="nav-item"><span class="nav-icon">⬇️</span><span class="nav-label">Entries</span></a>
+      <a href="../inventory/outputs.html" class="nav-item"><span class="nav-icon">⬆️</span><span class="nav-label">Outputs</span></a>
+      <div class="nav-section-title">Reports</div>
+      <a href="../reports/financial.html" class="nav-item"><span class="nav-icon">💰</span><span class="nav-label">Financial</span></a>
+      <a href="../reports/sales.html" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Sales</span></a>
+      <a href="../reports/inventory.html" class="nav-item"><span class="nav-icon">🗂️</span><span class="nav-label">Inventory</span></a>
+      <div class="nav-section-title">Store</div>
+      <a href="../public/home.html" class="nav-item" target="_blank"><span class="nav-icon">🏪</span><span class="nav-label">Public Store</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="u-name">Admin User</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" data-action="logout" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;">
+        <span class="nav-icon">🚪</span><span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-content" id="main-content">
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <span class="header-title">Current Stock</span>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+      <a href="../public/home.html" class="header-btn" title="View Store" target="_blank">🏪</a>
+      <button class="header-btn" data-action="logout" title="Sign Out">🚪</button>
+    </div>
+  </header>
+    <div class="page-body">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="breadcrumb"><a href="../dashboard/index.html">Dashboard</a><span>›</span>Inventory</div>
+          <h1>Current Stock</h1>
+          <p>Real-time inventory levels</p>
+        </div>
+        <a href="entries.html" class="btn btn-success">+ Register Entry</a>
+      </div>
+
+      <div class="grid-4 mb-4">
+        <div class="stat-card blue"><div class="stat-info"><div class="stat-label">Total Items</div><div class="stat-value" id="total-items">—</div></div><div class="stat-icon">📦</div></div>
+        <div class="stat-card green"><div class="stat-info"><div class="stat-label">In Stock</div><div class="stat-value" id="in-stock-count">—</div></div><div class="stat-icon">✅</div></div>
+        <div class="stat-card orange"><div class="stat-info"><div class="stat-label">Low Stock</div><div class="stat-value" id="low-stock-count">—</div></div><div class="stat-icon">⚠️</div></div>
+        <div class="stat-card red"><div class="stat-info"><div class="stat-label">Out of Stock</div><div class="stat-value" id="out-stock-count">—</div></div><div class="stat-icon">🚫</div></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="stock-search" class="form-control" placeholder="Search products…">
+        </div>
+        <select id="status-filter" class="form-control" style="max-width:180px">
+          <option value="">All Status</option>
+          <option value="in">In Stock</option>
+          <option value="low">Low Stock</option>
+          <option value="out">Out of Stock</option>
+        </select>
+        <span class="text-sm text-muted" id="stock-count" style="display:flex;align-items:center"></span>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table class="table">
+            <thead><tr><th>Code</th><th>Product</th><th>Category</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="stock-table-body">
+              <tr><td colspan="6"><div class="loading-spinner"><div class="spinner"></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="pagination" class="pagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/inventory.js"></script>
+</body>
+</html>

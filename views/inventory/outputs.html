@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Outputs — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/reports.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">IMS<span>Pro</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="../dashboard/index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <div class="nav-section-title">Catalog</div>
+      <a href="../products/list.html" class="nav-item"><span class="nav-icon">📦</span><span class="nav-label">Products</span></a>
+      <a href="../promotions/list.html" class="nav-item"><span class="nav-icon">🏷️</span><span class="nav-label">Promotions</span></a>
+      <div class="nav-section-title">Inventory</div>
+      <a href="../inventory/stock.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Current Stock</span></a>
+      <a href="../inventory/entries.html" class="nav-item"><span class="nav-icon">⬇️</span><span class="nav-label">Entries</span></a>
+      <a href="../inventory/outputs.html" class="nav-item"><span class="nav-icon">⬆️</span><span class="nav-label">Outputs</span></a>
+      <div class="nav-section-title">Reports</div>
+      <a href="../reports/financial.html" class="nav-item"><span class="nav-icon">💰</span><span class="nav-label">Financial</span></a>
+      <a href="../reports/sales.html" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Sales</span></a>
+      <a href="../reports/inventory.html" class="nav-item"><span class="nav-icon">🗂️</span><span class="nav-label">Inventory</span></a>
+      <div class="nav-section-title">Store</div>
+      <a href="../public/home.html" class="nav-item" target="_blank"><span class="nav-icon">🏪</span><span class="nav-label">Public Store</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="u-name">Admin User</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" data-action="logout" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;">
+        <span class="nav-icon">🚪</span><span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-content" id="main-content">
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <span class="header-title">Inventory Outputs</span>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+      <a href="../public/home.html" class="header-btn" title="View Store" target="_blank">🏪</a>
+      <button class="header-btn" data-action="logout" title="Sign Out">🚪</button>
+    </div>
+  </header>
+    <div class="page-body">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="breadcrumb"><a href="../dashboard/index.html">Dashboard</a><span>›</span><a href="stock.html">Inventory</a><span>›</span>Outputs</div>
+          <h1>Inventory Outputs</h1>
+          <p>Register outgoing stock</p>
+        </div>
+        <a href="stock.html" class="btn btn-ghost">← Current Stock</a>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <div class="card-header"><h3>⬆️ Register Output</h3></div>
+          <div class="card-body">
+            <form id="output-form" novalidate>
+              <div class="form-group">
+                <label class="form-label">Product *</label>
+                <select id="output-product" class="form-control" data-type="product" required>
+                  <option value="">Select product…</option>
+                </select>
+                <span class="form-error" id="prod-error" style="display:none"></span>
+                <small class="text-muted text-xs mt-1" id="current-stock"></small>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Quantity *</label>
+                <input type="number" id="output-qty" class="form-control" min="1" placeholder="e.g. 5" required>
+                <span class="form-error" id="qty-error" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date *</label>
+                <input type="date" id="output-date" class="form-control" required>
+                <span class="form-error" id="date-error" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reason *</label>
+                <select id="output-reason" class="form-control" required>
+                  <option value="">Select reason…</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Damaged">Damaged / Expired</option>
+                  <option value="Transfer">Transfer</option>
+                  <option value="Return">Customer Return</option>
+                  <option value="Adjustment">Stock Adjustment</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="form-error" id="reason-error" style="display:none"></span>
+              </div>
+              <button type="submit" class="btn btn-danger w-full">📤 Register Output</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>📋 Recent Outputs</h3></div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead><tr><th>Product</th><th>Qty</th><th>Date</th><th>Reason</th><th>Registered</th></tr></thead>
+              <tbody id="outputs-table-body">
+                <tr><td colspan="5"><div class="loading-spinner"><div class="spinner"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/inventory.js"></script>
+</body>
+</html>

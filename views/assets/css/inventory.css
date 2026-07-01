@@ -1,0 +1,278 @@
+/* ============================================================
+   inventory.css — Inventory, Reports, Promotions
+   ============================================================ */
+
+/* ── Inventory Status ────────────────────────────────────────── */
+.stock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .25rem .75rem;
+  border-radius: 9999px;
+}
+.stock-status.in-stock   { background: #DCFCE7; color: #15803D; }
+.stock-status.low-stock  { background: #FEF3C7; color: #D97706; }
+.stock-status.out-stock  { background: #FEE2E2; color: #DC2626; }
+
+/* ── Movement Cards ──────────────────────────────────────────── */
+.movement-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+.movement-card:hover { transform: translateY(-2px); }
+.movement-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.movement-icon.entry  { background: #DCFCE7; }
+.movement-icon.output { background: #FEE2E2; }
+
+/* ── Reports ─────────────────────────────────────────────────── */
+.report-metric {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.report-metric::before {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50% 0 0 0;
+  background: var(--gray-50);
+}
+.report-metric .metric-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: .25rem;
+}
+.report-metric .metric-label {
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--gray-400);
+}
+.report-metric .metric-icon {
+  position: absolute;
+  bottom: .75rem; right: .875rem;
+  font-size: 1.75rem;
+  opacity: .15;
+}
+
+/* Progress bars for category breakdown */
+.progress-bar-list { display: flex; flex-direction: column; gap: .875rem; }
+.progress-item {}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  margin-bottom: .35rem;
+}
+.progress-info .p-name { font-weight: 600; color: var(--gray-700); }
+.progress-info .p-val  { font-weight: 700; color: var(--primary); }
+.progress-track {
+  height: 8px;
+  background: var(--gray-100);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width .9s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ── Promotions ──────────────────────────────────────────────── */
+.promo-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.promo-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: var(--white);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.promo-header::after {
+  content: '%';
+  position: absolute;
+  right: 1rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 4rem;
+  font-weight: 900;
+  opacity: .12;
+}
+.promo-discount {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: .2rem;
+}
+.promo-name { font-size: .9rem; font-weight: 600; opacity: .9; }
+.promo-body { padding: 1rem 1.5rem; }
+.promo-dates {
+  font-size: .8rem;
+  color: var(--gray-500);
+  margin-bottom: .75rem;
+}
+.promo-status-bar {
+  height: 4px;
+  background: var(--gray-100);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: .5rem;
+}
+.promo-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success), #4ADE80);
+  border-radius: 9999px;
+}
+
+/* ── Public Store ────────────────────────────────────────────── */
+.public-header {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+.public-nav { display: flex; align-items: center; gap: 2rem; }
+.public-nav a {
+  color: rgba(255,255,255,.75);
+  font-size: .9rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.public-nav a:hover, .public-nav a.active { color: var(--white); }
+
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  position: relative;
+  letter-spacing: -.03em;
+}
+.hero-section p {
+  font-size: 1.15rem;
+  opacity: .85;
+  position: relative;
+  margin-bottom: 2rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-section .hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.pub-product-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.pub-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.pub-product-img {
+  height: 180px;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  overflow: hidden;
+}
+.pub-product-img img { width: 100%; height: 100%; object-fit: cover; }
+.pub-product-info { padding: 1rem 1.25rem; }
+.pub-product-name { font-weight: 700; color: var(--gray-900); margin-bottom: .2rem; }
+.pub-product-cat  { font-size: .78rem; color: var(--gray-400); margin-bottom: .75rem; }
+.pub-product-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.pub-product-price .original {
+  font-size: .85rem;
+  font-weight: 400;
+  color: var(--gray-400);
+  text-decoration: line-through;
+  margin-left: .5rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gray-200), transparent);
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 { font-size: 2rem; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}

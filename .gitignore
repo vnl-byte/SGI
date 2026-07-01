@@ -1,0 +1,8 @@
+/.idea
+/api/.env
+/api/vendor/
+/storage
+composer.lock
+*.log
+.DS_Store
+Thumbs.db

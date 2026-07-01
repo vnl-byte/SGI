@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="logo-mark">
+        <span>📦</span>
+      </div>
+      <h1>IMS<span>Pro</span></h1>
+      <p>Inventory Management System</p>
+    </div>
+
+    <!-- Quick Role Selector -->
+    <div class="role-switcher">
+      <button class="role-btn active" data-role="admin">🔑 Administrator</button>
+      <button class="role-btn" data-role="employee">👤 Employee</button>
+    </div>
+
+    <!-- Demo Hint -->
+    <div class="demo-hint">
+      <strong>Demo Credentials</strong>
+      Admin: admin@ims.com / admin123<br>
+      Staff: staff@ims.com / staff123
+    </div>
+
+    <h2 class="auth-title">Welcome back</h2>
+    <p class="auth-subtitle">Sign in to your account to continue</p>
+
+    <!-- Login Form -->
+    <form id="login-form" novalidate>
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <input type="email" id="email" class="form-control"
+               placeholder="you@example.com" autocomplete="email" required>
+        <span class="form-error" id="email-error" style="display:none"></span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-password">
+          <input type="password" id="password" class="form-control"
+                 placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" id="toggle-password" class="toggle-password">👁️</button>
+        </div>
+        <span class="form-error" id="pass-error" style="display:none"></span>
+      </div>
+
+      <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+
+      <button type="submit" id="login-btn" class="btn btn-primary w-full btn-lg">
+        Sign In
+      </button>
+    </form>
+
+    <div class="auth-footer-link">
+      <a href="../public/home.html">← Browse as Guest</a>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+</html>

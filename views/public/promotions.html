@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promotions — IMS Pro Store</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body style="background:var(--gray-50);margin:0">
+
+<header class="public-header">
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <span style="font-size:1.5rem">📦</span>
+    <strong style="font-size:1.1rem;font-weight:800;color:white">IMS<span style="color:#60A5FA">Pro</span> Store</strong>
+  </div>
+  <nav class="public-nav">
+    <a href="home.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="../auth/login.html" style="background:rgba(255,255,255,.15);padding:.4rem 1rem;border-radius:6px;color:white">Sign In</a>
+  </nav>
+</header>
+
+<div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:2rem;text-align:center;color:white">
+  <h1 style="font-size:2rem;font-weight:800;margin-bottom:.5rem">🏷️ Active Promotions</h1>
+  <p style="opacity:.8">Grab these deals before they expire!</p>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:2rem">
+  <div class="promo-grid" id="pub-promos-grid">
+    <div class="loading-spinner"><div class="spinner"></div></div>
+  </div>
+
+  <div id="expired-section" style="margin-top:3rem;display:none">
+    <div class="section-title" style="color:var(--gray-400)">⏸️ Expired Promotions</div>
+    <div class="promo-grid" id="pub-expired-grid"></div>
+  </div>
+</div>
+
+<footer style="background:var(--gray-900);color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.85rem;margin-top:3rem">
+  &copy; 2024 IMS Pro — Inventory Management System
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { Storage, KEYS, formatDate } = window.IMS;
+  const promotions = Storage.get(KEYS.PROMOTIONS, []);
+  const active   = promotions.filter(p => p.active && new Date(p.endDate) >= new Date());
+  const inactive = promotions.filter(p => !p.active || new Date(p.endDate) < new Date());
+
+  const renderPromos = (list, elId) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🏷️</div><h3>No promotions here</h3></div>';
+      return;
+    }
+    el.innerHTML = list.map(p => {
+      const daysLeft = Math.ceil((new Date(p.endDate) - new Date()) / (1000*60*60*24));
+      return `<div class="promo-card">
+        <div class="promo-header" style="${!p.active ? 'background:linear-gradient(135deg,#6B7280,#9CA3AF)' : ''}">
+          <div class="promo-discount">${p.discount}% OFF</div>
+          <div class="promo-name">${p.productName}</div>
+        </div>
+        <div class="promo-body">
+          <div class="promo-dates">📅 ${formatDate(p.startDate)} → ${formatDate(p.endDate)}</div>
+          ${p.active && daysLeft > 0 ? `<div class="countdown"><span>⏰</span><span class="countdown-val">${daysLeft}</span><span>days left</span></div>` : '<span class="badge badge-gray">Expired</span>'}
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  renderPromos(active, 'pub-promos-grid');
+  if (inactive.length) {
+    document.getElementById('expired-section').style.display = 'block';
+    renderPromos(inactive, 'pub-expired-grid');
+  }
+});
+</script>
+</body>
+</html>

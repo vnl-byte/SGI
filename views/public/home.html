@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMS Pro Store — Home</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+</head>
+<body style="background:var(--gray-50);margin:0">
+
+<header class="public-header">
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <span style="font-size:1.5rem">📦</span>
+    <strong style="font-size:1.1rem;font-weight:800;color:white">IMS<span style="color:#60A5FA">Pro</span> Store</strong>
+  </div>
+  <nav class="public-nav">
+    <a href="home.html" class="active">Home</a>
+    <a href="products.html">Products</a>
+    <a href="promotions.html">Promotions</a>
+    <a href="../auth/login.html" style="background:rgba(255,255,255,.15);padding:.4rem 1rem;border-radius:6px;color:white">Sign In</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero-section">
+  <h1>Your One-Stop Shop</h1>
+  <p>Discover thousands of quality products at unbeatable prices. Shop smart with IMS Pro.</p>
+  <div class="hero-actions">
+    <a href="products.html" class="btn btn-lg" style="background:white;color:var(--primary);font-weight:700">Browse Products</a>
+    <a href="promotions.html" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,.6);color:white">View Promotions 🏷️</a>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section style="padding:3rem 2rem;max-width:1200px;margin:0 auto">
+  <div class="section-title">🔥 Featured Products</div>
+  <div class="product-grid" id="featured-grid">
+    <div class="loading-spinner"><div class="spinner"></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <a href="products.html" class="btn btn-outline btn-lg">View All Products →</a>
+  </div>
+</section>
+
+<!-- Active Promotions -->
+<section style="padding:3rem 2rem;background:white">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-title">🏷️ Active Promotions</div>
+    <div class="promo-grid" id="home-promos">
+      <div class="loading-spinner"><div class="spinner"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="promotions.html" class="btn btn-primary btn-lg">All Promotions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:4rem 2rem;text-align:center;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white">
+  <h2 style="font-size:2rem;font-weight:900;margin-bottom:.75rem">Ready to manage your inventory?</h2>
+  <p style="opacity:.85;margin-bottom:2rem">Sign in to access the full dashboard and management tools.</p>
+  <a href="../auth/login.html" class="btn btn-lg" style="background:white;color:var(--primary);font-weight:700">Get Started →</a>
+</section>
+
+<footer style="background:var(--gray-900);color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.85rem">
+  &copy; 2024 IMS Pro — Inventory Management System
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { Storage, KEYS, formatMoney, getProductEmoji } = window.IMS;
+  const products = Storage.get(KEYS.PRODUCTS, []).slice(0, 8);
+  const promotions = Storage.get(KEYS.PROMOTIONS, []).filter(p => p.active).slice(0, 3);
+
+  const featuredGrid = document.getElementById('featured-grid');
+  if (featuredGrid) {
+    if (!products.length) {
+      featuredGrid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p>No products available yet.</p></div>';
+    } else {
+      featuredGrid.innerHTML = products.map(p => `
+        <div class="pub-product-card">
+          <div class="pub-product-img">${getProductEmoji(p.category)}</div>
+          <div class="pub-product-info">
+            <div class="pub-product-name">${p.name}</div>
+            <div class="pub-product-cat">${p.category}</div>
+            <div class="pub-product-price">${formatMoney(p.price)}</div>
+          </div>
+        </div>`).join('');
+    }
+  }
+
+  const homePromos = document.getElementById('home-promos');
+  if (homePromos) {
+    if (!promotions.length) {
+      homePromos.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p>No active promotions right now.</p></div>';
+    } else {
+      homePromos.innerHTML = promotions.map(p => `
+        <div class="promo-card">
+          <div class="promo-header">
+            <div class="promo-discount">${p.discount}% OFF</div>
+            <div class="promo-name">${p.productName}</div>
+          </div>
+          <div class="promo-body">
+            <div class="promo-dates">📅 Until ${new Date(p.endDate).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'2-digit'})}</div>
+            <span class="badge badge-success">✅ Active</span>
+          </div>
+        </div>`).join('');
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Promotion — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/reports.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">IMS<span>Pro</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="../dashboard/index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <div class="nav-section-title">Catalog</div>
+      <a href="../products/list.html" class="nav-item"><span class="nav-icon">📦</span><span class="nav-label">Products</span></a>
+      <a href="../promotions/list.html" class="nav-item"><span class="nav-icon">🏷️</span><span class="nav-label">Promotions</span></a>
+      <div class="nav-section-title">Inventory</div>
+      <a href="../inventory/stock.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Current Stock</span></a>
+      <a href="../inventory/entries.html" class="nav-item"><span class="nav-icon">⬇️</span><span class="nav-label">Entries</span></a>
+      <a href="../inventory/outputs.html" class="nav-item"><span class="nav-icon">⬆️</span><span class="nav-label">Outputs</span></a>
+      <div class="nav-section-title">Reports</div>
+      <a href="../reports/financial.html" class="nav-item"><span class="nav-icon">💰</span><span class="nav-label">Financial</span></a>
+      <a href="../reports/sales.html" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Sales</span></a>
+      <a href="../reports/inventory.html" class="nav-item"><span class="nav-icon">🗂️</span><span class="nav-label">Inventory</span></a>
+      <div class="nav-section-title">Store</div>
+      <a href="../public/home.html" class="nav-item" target="_blank"><span class="nav-icon">🏪</span><span class="nav-label">Public Store</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="u-name">Admin User</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" data-action="logout" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;">
+        <span class="nav-icon">🚪</span><span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-content" id="main-content">
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <span class="header-title">Create Promotion</span>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+      <a href="../public/home.html" class="header-btn" title="View Store" target="_blank">🏪</a>
+      <button class="header-btn" data-action="logout" title="Sign Out">🚪</button>
+    </div>
+  </header>
+    <div class="page-body">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="breadcrumb"><a href="../dashboard/index.html">Dashboard</a><span>›</span><a href="list.html">Promotions</a><span>›</span>New</div>
+          <h1>Create Promotion</h1>
+          <p>Set up a new discount or offer</p>
+        </div>
+        <a href="list.html" class="btn btn-ghost">← Back</a>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <div class="card-header"><h3>Promotion Details</h3></div>
+          <div class="card-body">
+            <form id="promo-form" novalidate>
+              <div class="form-group">
+                <label class="form-label">Product *</label>
+                <select id="promo-product" class="form-control" data-type="product" required>
+                  <option value="">Select product…</option>
+                </select>
+                <span class="form-error" id="prod-error" style="display:none"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Discount (%) *</label>
+                <input type="number" id="discount" class="form-control" min="1" max="99" placeholder="e.g. 20" required>
+                <span class="form-error" id="disc-error" style="display:none"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Start Date *</label>
+                  <input type="date" id="start-date" class="form-control" required>
+                  <span class="form-error" id="start-error" style="display:none"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">End Date *</label>
+                  <input type="date" id="end-date" class="form-control" required>
+                  <span class="form-error" id="end-error" style="display:none"></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">🏷️ Create Promotion</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div>
+          <div class="promo-card">
+            <div class="promo-header">
+              <div class="promo-discount" id="discount-preview">–% OFF</div>
+              <div class="promo-name">Preview</div>
+            </div>
+            <div class="promo-body">
+              <p class="text-sm text-muted">Your promotion will appear here once created.</p>
+              <span class="badge badge-success mt-2">✅ Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/promotions.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promotions — IMS Pro</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/products.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+  <link rel="stylesheet" href="../assets/css/reports.css">
+  <link rel="stylesheet" href="../assets/css/promotions.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📦</div>
+      <div class="logo-text">IMS<span>Pro</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="../dashboard/index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+      <div class="nav-section-title">Catalog</div>
+      <a href="../products/list.html" class="nav-item"><span class="nav-icon">📦</span><span class="nav-label">Products</span></a>
+      <a href="../promotions/list.html" class="nav-item"><span class="nav-icon">🏷️</span><span class="nav-label">Promotions</span></a>
+      <div class="nav-section-title">Inventory</div>
+      <a href="../inventory/stock.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Current Stock</span></a>
+      <a href="../inventory/entries.html" class="nav-item"><span class="nav-icon">⬇️</span><span class="nav-label">Entries</span></a>
+      <a href="../inventory/outputs.html" class="nav-item"><span class="nav-icon">⬆️</span><span class="nav-label">Outputs</span></a>
+      <div class="nav-section-title">Reports</div>
+      <a href="../reports/financial.html" class="nav-item"><span class="nav-icon">💰</span><span class="nav-label">Financial</span></a>
+      <a href="../reports/sales.html" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Sales</span></a>
+      <a href="../reports/inventory.html" class="nav-item"><span class="nav-icon">🗂️</span><span class="nav-label">Inventory</span></a>
+      <div class="nav-section-title">Store</div>
+      <a href="../public/home.html" class="nav-item" target="_blank"><span class="nav-icon">🏪</span><span class="nav-label">Public Store</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div class="user-details">
+          <div class="u-name">Admin User</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="nav-item w-full" data-action="logout" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;">
+        <span class="nav-icon">🚪</span><span class="nav-label">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="main-content" id="main-content">
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <span class="header-title">Promotions</span>
+    </div>
+    <div class="header-right">
+      <button class="header-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+      <a href="../public/home.html" class="header-btn" title="View Store" target="_blank">🏪</a>
+      <button class="header-btn" data-action="logout" title="Sign Out">🚪</button>
+    </div>
+  </header>
+    <div class="page-body">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="breadcrumb"><a href="../dashboard/index.html">Dashboard</a><span>›</span>Promotions</div>
+          <h1>Promotions</h1>
+          <p>Manage discounts and special offers</p>
+        </div>
+        <a href="create.html" class="btn btn-primary">+ New Promotion</a>
+      </div>
+
+      <div class="filter-bar">
+        <select id="promo-filter" class="form-control" style="max-width:180px">
+          <option value="">All Promotions</option>
+          <option value="active">Active Only</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <span class="text-sm text-muted" id="promo-count" style="display:flex;align-items:center"></span>
+      </div>
+
+      <div class="promo-grid" id="promo-grid">
+        <div class="loading-spinner" style="grid-column:1/-1"><div class="spinner"></div></div>
+      </div>
+
+      <!-- Edit Modal -->
+      <div class="modal-overlay" id="edit-promo-modal">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>✏️ Edit Promotion — <span id="edit-promo-name"></span></h3>
+            <button class="modal-close">✕</button>
+          </div>
+          <form id="edit-promo-form">
+            <div class="modal-body">
+              <input type="hidden" id="edit-promo-id">
+              <div class="form-group">
+                <label class="form-label">Discount (%)</label>
+                <input type="number" id="edit-discount" class="form-control" min="1" max="99">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Start Date</label>
+                  <input type="date" id="edit-start-date" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">End Date</label>
+                  <input type="date" id="edit-end-date" class="form-control">
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost modal-close">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/promotions.js"></script>
+</body>
+</html>
