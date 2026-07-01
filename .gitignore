@@ -6,3 +6,4 @@ composer.lock
 *.log
 .DS_Store
 Thumbs.db
+/api/source/Config/Config.php
